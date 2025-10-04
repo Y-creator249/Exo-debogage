@@ -46,11 +46,16 @@ def book(competition,club):
 
 @app.route('/purchasePlaces',methods=['POST'])
 def purchasePlaces():
-    competition = [c for c in competitions if c['name'] == request.form['competition']][0]
-    club = [c for c in clubs if c['name'] == request.form['club']][0]
+    competition = next((c for c in competitions if c['name'] == request.form['competition']), None)
+    club = next((c for c in clubs if c['name'] == request.form['club']), None)
     placesRequired = int(request.form['places'])
-    competition['numberOfPlaces'] = int(competition['numberOfPlaces'])-placesRequired
-    flash('Great-booking complete!')
+
+    place_dispo = int(competition['numberOfPlaces'])
+    club_points = int(club['points'])
+    
+    if placesRequired > place_dispo:
+        flash("Pas assez de place disponible pour cette compétition")
+    
     return render_template('welcome.html', club=club, competitions=competitions)
 
 
