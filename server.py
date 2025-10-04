@@ -1,6 +1,7 @@
 import json
 from flask import Flask,render_template,request,redirect,flash,url_for
 
+place_max = 12
 
 def loadClubs():
     with open('clubs.json') as c:
@@ -55,6 +56,9 @@ def purchasePlaces():
     
     if placesRequired > place_dispo:
         flash("Pas assez de place disponible pour cette compétition")
+
+    if placesRequired > place_max:
+        flash(f"Vous ne pouvez pas réserver plus de {place_max} places par compétition")
     
     return render_template('welcome.html', club=club, competitions=competitions)
 
