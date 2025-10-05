@@ -54,7 +54,16 @@ def purchasePlaces():
     place_dispo = int(competition['numberOfPlaces'])
     club_points = int(club['points'])
     
-    if placesRequired > place_dispo:
+    try:
+        placesRequired = int(request.form['places'])
+    except ValueError:
+        flash("Le nombre de places doit être un entier valide.")
+        return render_template('welcome.html', club=club, competitions=competitions)
+
+    if placesRequired <= 0:
+        flash("Le nombre de places doit être un entier positif.")
+
+    elif placesRequired > place_dispo:
         flash("Pas assez de place disponible pour cette compétition")
     
     elif placesRequired > place_max:
@@ -74,6 +83,12 @@ def purchasePlaces():
 # TODO: Add route for points display
 
 
+
 @app.route('/logout')
 def logout():
     return redirect(url_for('index'))
+
+@app.route('/points')
+def showPoints():
+    return render_template('points.html', clubs=clubs)
+
