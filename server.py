@@ -1,6 +1,8 @@
 import json
 from flask import Flask,render_template,request,redirect,flash,url_for
 
+
+
 place_max = 12
 
 def loadClubs():
@@ -49,7 +51,7 @@ def book(competition,club):
 def purchasePlaces():
     competition = next((c for c in competitions if c['name'] == request.form['competition']), None)
     club = next((c for c in clubs if c['name'] == request.form['club']), None)
-    placesRequired = int(request.form['places'])
+    
 
     place_dispo = int(competition['numberOfPlaces'])
     club_points = int(club['points'])

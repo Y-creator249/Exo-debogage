@@ -1,25 +1,50 @@
+<!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>GUDLFT Registration</title>
+    <!-- CSS spécifique à cette page -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/index.css') }}" />
 </head>
 <body>
-    <h1>Welcome to the GUDLFT Registration Portal!</h1>
-    Please enter your secretary email to continue:
-    {% with messages = get_flashed_messages() %}
-        {% if messages %}
-            <ul style="color:red;">
-                {% for message in messages %}
-                    <li>{{ message }}</li>
-                {% endfor %}
-            </ul>
-         {% endif %}
-        {% endwith %}
-    <form action="showSummary" method="post">
-        <label for="email">Email:</label>
-        <input type="email" name="email" id=""/>
-        <button type="submit">Enter</button>
-    </form>
+    <div class="container">
+        <header>
+            <h1>Welcome to the GUDLFT Registration Portal!</h1>
+        </header>
+
+        <main>
+            <p>Please enter your secretary email to continue:</p>
+
+            {% with messages = get_flashed_messages() %}
+                {% if messages %}
+                    <div class="alert alert-error">
+                        <ul>
+                            {% for message in messages %}
+                                <li>{{ message }}</li>
+                            {% endfor %}
+                        </ul>
+                    </div>
+                {% endif %}
+            {% endwith %}
+
+            <form id="emailForm" action="{{ url_for('showSummary') }}" method="post">
+                <div class="form-group">
+                    <label for="email">Email:</label>
+                    <input
+                        type="email"
+                        name="email"
+                        id="email"
+                        placeholder="secretary@club.com"
+                        required
+                    />
+                </div>
+                <button type="submit" class="btn btn-primary">Enter</button>
+            </form>
+        </main>
+    </div>
+
+    <!-- JS spécifique à cette page -->
+    <script src="{{ url_for('static', filename='js/index.js') }}"></script>
 </body>
 </html>
