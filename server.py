@@ -56,20 +56,18 @@ def purchasePlaces():
     
     if placesRequired > place_dispo:
         flash("Pas assez de place disponible pour cette compétition")
-    else:
-        competition['numberOfPlaces'] = place_dispo - placesRequired
-
-    if placesRequired > place_max:
+    
+    elif placesRequired > place_max:
         flash(f"Vous ne pouvez pas réserver plus de {place_max} places par compétition")
     
-    if placesRequired > club_points:
+    elif placesRequired > club_points:
         flash("Votre club ne dispose pas d'assez de points pour cette réservation")
+    
     else:
-        club['points'] = club_points - placesRequired
         competition['numberOfPlaces'] = place_dispo - placesRequired
+        club['points'] = club_points - placesRequired
+        flash(f"Réservation réussite pour {placesRequired} place(s)")
 
-    
-    
     return render_template('welcome.html', club=club, competitions=competitions)
 
 
