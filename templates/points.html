@@ -3,26 +3,35 @@
 <head>
     <meta charset="UTF-8">
     <title>Points des clubs</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/points.css') }}">
 </head>
 <body>
-    <h1>Points de tous les clubs</h1>
-    <table border="1">
-        <thead>
-            <tr>
-                <th>Nom du club</th>
-                <th>Points</th>
-            </tr>
-        </thead>
-        <tbody>
-            {% for club in clubs %}
-            <tr>
-                <td>{{ club.name }}</td>
-                <td>{{ club.points }}</td>
-            </tr>
-            {% endfor %}
-        </tbody>
-    </table>
-    <br>
-    <a href="{{ url_for('index') }}">Retour à l'accueil</a>
+    <div class="container">
+        <header>
+            <h1>Points de tous les clubs</h1>
+        </header>
+
+        <main>
+            <table class="points-table">
+                <thead>
+                    <tr>
+                        <th>Nom du club</th>
+                        <th>Points</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for club in clubs %}
+                    <tr>
+                        <td>{{ club['name'] }}</td>
+                        <td>{{ club['points'] }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+
+            <br>
+            <a href="{{ url_for('index') }}" class="btn">Retour à l'accueil</a>
+        </main>
+    </div>
 </body>
 </html>

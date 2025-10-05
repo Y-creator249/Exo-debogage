@@ -1,17 +1,32 @@
+<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Booking for {{competition['name']}} || GUDLFT</title>
+    <title>Booking for {{ competition['name'] }} | GUDLFT</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/booking.css') }}">
 </head>
 <body>
-    <h2>{{competition['name']}}</h2>
-    Places available: {{competition['numberOfPlaces']}}
-    <form action="/purchasePlaces" method="post">
-        <input type="hidden" name="club" value="{{club['name']}}">
-        <input type="hidden" name="competition" value="{{competition['name']}}">
-        <label for="places">How many places?</label><input type="number" name="places" id=""/>
-        <button type="submit">Book</button>
-    </form>
+    <div class="container">
+        <header>
+            <h1>Booking for {{ competition['name'] }}</h1>
+        </header>
+
+        <p><strong>Places available:</strong> {{ competition['numberOfPlaces'] }}</p>
+
+        <form action="/purchasePlaces" method="post" class="booking-form">
+            <input type="hidden" name="club" value="{{ club['name'] }}">
+            <input type="hidden" name="competition" value="{{ competition['name'] }}">
+
+            <div class="form-group">
+                <label for="places">How many places?</label>
+                <input type="number" name="places" id="places" min="1" required>
+            </div>
+
+            <button type="submit" class="btn">Book</button>
+        </form>
+
+        <a href="{{ url_for('welcome') }}" class="link">← Back to welcome page</a>
+    </div>
 </body>
 </html>

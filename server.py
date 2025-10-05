@@ -94,3 +94,8 @@ def logout():
 def showPoints():
     return render_template('points.html', clubs=clubs)
 
+@app.route('/welcome')
+def welcome():
+    club = clubs[0] 
+    return render_template('welcome.html', club=club, competitions=competitions)
+
