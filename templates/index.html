@@ -41,10 +41,14 @@
                 </div>
                 <button type="submit" class="btn btn-primary">Enter</button>
             </form>
+
+            <!-- Bouton vers la page des points -->
+            <div style="margin-top: 20px; text-align: center; display: flex; justify-content: center;">
+                <a href="{{ url_for('showPoints') }}" class="btn">View Club Points</a>
+            </div>
         </main>
     </div>
 
-    <!-- JS spécifique à cette page -->
-    <script src="{{ url_for('static', filename='js/index.js') }}"></script>
+    
 </body>
 </html>

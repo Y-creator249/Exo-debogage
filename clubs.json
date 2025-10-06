@@ -1,17 +1,54 @@
-{"clubs":[
-    {
-        "name":"Simply Lift",
-        "email":"john@simplylift.co",
-        "points":"13"
-    },
-    {
-        "name":"Iron Temple",
-        "email": "admin@irontemple.com",
-        "points":"4"
-    },
-    {   "name":"She Lifts",
-        "email": "kate@shelifts.co.uk",
-        "points":"12"
-    }
-
-]}
+{
+    "clubs": [
+        {
+            "name": "Simply Lift",
+            "email": "john@simplylift.co",
+            "points": "13"
+        },
+        {
+            "name": "Iron Temple",
+            "email": "admin@irontemple.com",
+            "points": "4"
+        },
+        {
+            "name": "She Lifts",
+            "email": "kate@shelifts.co.uk",
+            "points": "12"
+        },
+        {
+            "name": "Power Gym",
+            "email": "contact@powergym.fr",
+            "points": "2"
+        },
+        {
+            "name": "Elite Fitness",
+            "email": "info@elitefitness.com",
+            "points": "18"
+        },
+        {
+            "name": "Muscle Factory",
+            "email": "team@musclefactory.net",
+            "points": "5"
+        },
+        {
+            "name": "CrossFit Warriors",
+            "email": "warriors@crossfit.com",
+            "points": "22"
+        },
+        {
+            "name": "Body Builders Club",
+            "email": "admin@bodybuilders.org",
+            "points": "15"
+        },
+        {
+            "name": "Fitness First",
+            "email": "hello@fitnessfirst.co.uk",
+            "points": "28"
+        },
+        {
+            "name": "Strong & Fit",
+            "email": "contact@strongandfit.eu",
+            "points": "20"
+        }
+    ]
+}

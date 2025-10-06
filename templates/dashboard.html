@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard GUDLFT</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Dashboard GUDLFT</h1>
+            <p>Résumé des clubs et compétitions</p>
+        </header>
+
+        <section class="section">
+            <h2>Clubs</h2>
+            <table class="dashboard-table">
+                <thead>
+                    <tr>
+                        <th>Nom</th>
+                        <th>Email</th>
+                        <th>Points</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for club in clubs %}
+                    <tr>
+                        <td>{{ club['name'] }}</td>
+                        <td>{{ club['email'] }}</td>
+                        <td>{{ club['points'] }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </section>
+
+        <section class="section">
+            <h2>Compétitions</h2>
+            <table class="dashboard-table">
+                <thead>
+                    <tr>
+                        <th>Nom</th>
+                        <th>Date</th>
+                        <th>Nombre de places</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for comp in competitions %}
+                    <tr>
+                        <td>{{ comp['name'] }}</td>
+                        <td>{{ comp['date'] }}</td>
+                        <td>{{ comp['numberOfPlaces'] }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </section>
+
+        <div class="links">
+            <a href="{{ url_for('welcome') }}" class="btn">Retour à l'accueil</a>
+            <a href="{{ url_for('showPoints') }}" class="btn">Voir les points</a>
+        </div>
+    </div>
+</body>
+</html>
